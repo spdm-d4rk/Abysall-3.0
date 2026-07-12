@@ -1963,7 +1963,9 @@ Toggles.EntityESPToggle:OnChanged(function(Value)
 		if Value then
 			local Label = EntityESPLabels[Object.Name]
 			if not Label and Entities[Object.Name] then Label = Entities[Object.Name].Alias end
-			if Label and Options.EntityESPOptions.Value[Label] then
+			if Label == "Snare" or Label == "Vacuum" then
+				Functions.AddESP({ Object = Object, Text = Label, Color = Options.EntityESPColor.Value }, false)
+			elseif Label and Options.EntityESPOptions.Value[Label] then
 				Functions.AddESP({ Object = Object, Text = Label, Color = Options.EntityESPColor.Value }, NodeEntities[Label] ~= true)
 			else
 				Functions.RemoveESP(Object)
@@ -1979,7 +1981,9 @@ Options.EntityESPOptions:OnChanged(function(Value)
 		if Toggles.EntityESPToggle.Value then
 			local Label = EntityESPLabels[Object.Name]
 			if not Label and Entities[Object.Name] then Label = Entities[Object.Name].Alias end
-			if Label and Options.EntityESPOptions.Value[Label] then
+			if Label == "Snare" or Label == "Vacuum" then
+				Functions.AddESP({ Object = Object, Text = Label, Color = Options.EntityESPColor.Value }, false)
+			elseif Label and Options.EntityESPOptions.Value[Label] then
 				Functions.AddESP({ Object = Object, Text = Label, Color = Options.EntityESPColor.Value }, NodeEntities[Label] ~= true)
 			else
 				Functions.RemoveESP(Object)
@@ -3711,12 +3715,12 @@ Functions.HandleObject = function(Object)
 			Object:WaitForChild("Collision").CanCollide = true
 			Object:WaitForChild("Collision").CanTouch = false
 		end
-		if Toggles.EntityESPToggle.Value and Options.EntityESPOptions.Value["Vacuum"] then
-			Functions.AddESP({ Object = Object, Text = "Vacuum", Color = Options.EntityESPColor.Value }, true)
+		if Toggles.EntityESPToggle.Value then
+			Functions.AddESP({ Object = Object, Text = "Vacuum", Color = Options.EntityESPColor.Value }, false)
 		end
 		table.insert(Objects.Entities, Object)
 	elseif Name == "Snare" then
-		if Toggles.EntityESPToggle.Value and Options.EntityESPOptions.Value["Snare"] then Functions.AddESP({ Object = Object, Text = "Snare", Color = Options.EntityESPColor.Value }, false) end
+		if Toggles.EntityESPToggle.Value then Functions.AddESP({ Object = Object, Text = "Snare", Color = Options.EntityESPColor.Value }, false) end
 		for _, Part in Object:GetDescendants() do
 			if Part:IsA("BasePart") then Part.CanTouch = not Toggles.BypassSnare.Value end
 		end
